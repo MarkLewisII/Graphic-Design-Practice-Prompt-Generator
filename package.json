@@ -1,0 +1,24 @@
+{
+  "name": "graphic-design-practice-prompt-generator",
+  "version": "1.0.0",
+  "description": "A program for practicing graphic design skills by emulating a client with varying degrees of strictness in their demands.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarkLewisII/Graphic-Design-Practice-Prompt-Generator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MarkLewisII/Graphic-Design-Practice-Prompt-Generator/issues"
+  },
+  "homepage": "https://github.com/MarkLewisII/Graphic-Design-Practice-Prompt-Generator#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
