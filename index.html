@@ -6,6 +6,14 @@
     <title>Document</title>
 </head>
 <body>
-    <script src="prompt_generator.js"></script>
+    <script type="module">
+        import { GeneratePrompt } from "./dist/prompt_generator.js";
+        console.log(GeneratePrompt());
+        const generateButton = document.getElementById("generateButton");
+        generateButton?.addEventListener("click", () => {
+            console.log(GeneratePrompt());
+        });
+        </script>
+    <button id="generateButton">Generate</button>
 </body>
 </html>
