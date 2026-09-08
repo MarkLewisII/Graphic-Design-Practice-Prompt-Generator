@@ -1,6 +1,6 @@
 {
   "name": "graphic-design-practice-prompt-generator",
-  "version": "1.0.0",
+  "version": "1.0.0",  
   "description": "A program for practicing graphic design skills by emulating a client with varying degrees of strictness in their demands.",
   "main": "index.js",
   "scripts": {
@@ -13,7 +13,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/MarkLewisII/Graphic-Design-Practice-Prompt-Generator/issues"
   },

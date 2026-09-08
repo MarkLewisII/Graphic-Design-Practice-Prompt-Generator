@@ -3,16 +3,16 @@ const design_theme_subject: readonly string[] = [
 	"Sports",
 	"Business",
 	"Political",
-	"Party / Celebration",
-	"School / Education",
-	"Household / Interior",
+	"Parties / Celebrations",
+	"Schools / Education",
+	"Household Items / Interior Designs",
 	"Animals",
-	"Dog",
-	"Cat",
-	"Bird",
+	"Dogs",
+	"Cats",
+	"Birds",
 	"Farm Animals",
-	"Turtle",
-	"Shark",
+	"Turtles",
+	"Sharks",
 	"Fish",
 	"Aquatic Animals",
 	"Technology",
@@ -96,21 +96,20 @@ const type_of_design: readonly string[] = [
 	"Video Game Loading Screen",
 ];
 
+const art_style: readonly string[] = [
+	"Abstract Art",
+	"Geometric Design",
+	"Organic / Fluid Design",
+	"Hand-drawn / Sketch Art",
+	"Collage",
+	"Graffiti / Street Art",
+	"Pop Art",
+	"Surrealism",
+	"Expressionism",
+	"Cartoon / Anime",
+];
 // -----------Style Modifiers Start-----------
-const style_modifier: readonly string[][] = [
-	[
-		"Abstract Art",
-		"Geometric Design",
-		"Organic / Fluid Design",
-		"Hand-drawn / Sketch Art",
-		"Collage",
-		"Graffiti / Street Art",
-		"Pop Art",
-		"Surrealism",
-		"Expressionism",
-		"Cartoon / Anime",
-	],
-	[
+const style_modifier: readonly string[] = [
 		"Flat Design",
 		"3D Rendered",
 		"Gradient Heavy",
@@ -121,8 +120,6 @@ const style_modifier: readonly string[][] = [
 		"Metallic / Chrome",
 		"Vintage / Retro",
 		"Futuristic / Sci-Fi",
-	],
-	[
 		"Playful",
 		"Serious",
 		"Elegant",
@@ -133,8 +130,6 @@ const style_modifier: readonly string[][] = [
 		"Rustic",
 		"Cozy",
 		"Energetic",
-	],
-	[
 		"Japanese Ukiyo-e",
 		"African Tribal Patterns",
 		"Latin American Folk Art",
@@ -144,23 +139,97 @@ const style_modifier: readonly string[][] = [
 		"Celtic Knotwork",
 		"Native Ameircan Motifs",
 		"Garifuna Motifs",
-	],
 ];
-// -----------Style Modifiers End-----------
+
+// class StyleModifier {
+
+	
+// 	artistic_style: string[] = [
+// 		"Abstract Art",
+// 		"Geometric Design",
+// 		"Organic / Fluid Design",
+// 		"Hand-drawn / Sketch Art",
+// 		"Collage",
+// 		"Graffiti / Street Art",
+// 		"Pop Art",
+// 		"Surrealism",
+// 		"Expressionism",
+// 		"Cartoon / Anime",
+// 	];
+	
+// 	design_aesthetics: string[] = [
+// 		"Flat Design",
+// 		"3D Rendered",
+// 		"Gradient Heavy",
+// 		"Line Art",
+// 		"Monochrome",
+// 		"Duotone",
+// 		"Neon Glow",
+// 		"Metallic / Chrome",
+// 		"Vintage / Retro",
+// 		"Futuristic / Sci-Fi",
+// 	];
+	
+// 	mood_tone: string[] = [
+// 		"Playful",
+// 		"Serious",
+// 		"Elegant",
+// 		"Bold",
+// 		"Grunge",
+// 		"Whimsical",
+// 		"Corporate",
+// 		"Rustic",
+// 		"Cozy",
+// 		"Energetic",
+// 	];
+	
+// 	cultural_regional_influences: string[] = [
+// 		"Japanese Ukiyo-e",
+// 		"African Tribal Patterns",
+// 		"Latin American Folk Art",
+// 		"Scandinavian Minimalism",
+// 		"Bauhaus",
+// 		"Art Deco",
+// 		"Celtic Knotwork",
+// 		"Native Ameircan Motifs",
+// 		"Garifuna Motifs",
+// 	];
+// }
+	// -----------Style Modifiers End-----------
 
 //-----------Keywords List End-----------
 
 // const output_template: string = `I need a ${style_modifier} ${type_of_design} about ${design_theme_subject} based on ${time_period} ${market_location} to target ${target_audience}.`;
 
-function RandomNumber(max: number) {
-	return Math.floor(Math.random() * max);
+// class PromptString {
+//     rand_style: number | undefined;
+// 	// rand_style_secondary: number | undefined;
+// 	rand_design: number;
+// 	rand_theme: number;
+// 	rand_time: number;
+// 	rand_market: number;
+// 	rand_target: number;
+
+//     constructor() {
+// 		this.rand_style = Math.floor(Math.random() * (StyleModifier.length - 1));
+// 		console.log(this.rand_style);
+// 		// this.rand_style_secondary = Math.floor(Math.random() * (style_modifier[rand_style].length - 1));
+// 		this.rand_design = Math.floor(Math.random() * (design_theme_subject.length - 1));
+// 		this.rand_theme = Math.floor(Math.random() * (design_theme_subject.length - 1));
+// 		this.rand_time = Math.floor(Math.random() * (time_period.length - 1));
+// 		this.rand_market = Math.floor(Math.random() * (market_location.length - 1));
+// 		this.rand_target = Math.floor(Math.random() * (target_audience.length - 1));
+//     }
+
+// }
+
+function RandomNumber(max: number = 1) {
+    return Math.floor(Math.random() * max);
 }
 
 function TestGeneratePrompt() {
-	let rand_style: number = (1 + RandomNumber(style_modifier.length - 1));
-	let rand_style_secondary: number = RandomNumber(
-		style_modifier[rand_style].length - 1
-	);
+	let rand_style_modidfier: number = RandomNumber(style_modifier.length - 1);
+	let rand_art_style: number = RandomNumber(art_style.length - 1);
 	let rand_design: number = RandomNumber(type_of_design.length - 1);
 	let rand_theme: number = RandomNumber(design_theme_subject.length - 1);
 	let rand_time: number = RandomNumber(time_period.length - 1);
@@ -169,7 +238,7 @@ function TestGeneratePrompt() {
 
 	// return `I need a ${style_modifier[rand_style][rand_style_secondary]} ${type_of_design[rand_design]} about ${design_theme_subject[rand_theme]} based on ${time_period[rand_time]} ${market_location[rand_market]} to target ${target_audience[rand_target]}.`;
 	console.log(
-		`I need a ${style_modifier[rand_style][rand_style_secondary]} ${type_of_design[rand_design]} about ${design_theme_subject[rand_theme]} based on ${time_period[rand_time]} ${style_modifier[0][rand_style_secondary]} to target ${market_location[rand_market]} ${target_audience[rand_target]}.`,
+		`I need a ${style_modifier[rand_style_modidfier]} ${type_of_design[rand_design]} about ${design_theme_subject[rand_theme]} based on ${time_period[rand_time]} ${art_style[rand_art_style]} to target ${market_location[rand_market]} ${target_audience[rand_target]}.`,
 	);
 }
 
